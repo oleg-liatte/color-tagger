@@ -1,0 +1,36 @@
+{
+  "name": "mycolorpicker",
+  "displayName": "MyColor Highlighter",
+  "description": "Показывает цвета, заданные в коде, как цветные квадраты (по настраиваемому regex)",
+  "version": "0.0.1",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onDidChangeActiveTextEditor",
+    "onDidChangeTextDocument"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "MyColor Highlighter",
+      "properties": {
+        "mycolorpicker.pattern": {
+          "type": "string",
+          "default": "Color\\s*\\(\\s*(\\d+|0x[A-Fa-f0-9]+)\\s*,\\s*(\\d+|0x[A-Fa-f0-9]+)\\s*,\\s*(\\d+|0x[A-Fa-f0-9]+)\\s*(?:,\\s*(\\d+|0x[A-Fa-f0-9]+)\\s*)?\\)",
+          "description": "RegEx pattern to match color definitions in the code. Define 3 or 4 capturing groups for R, G, B, (A) components."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npx tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
